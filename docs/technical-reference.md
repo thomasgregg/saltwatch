@@ -14,7 +14,7 @@ lambdas and watchdog scripts; it does not use a custom C++ component.
 | Node name | `saltwatch-<MAC suffix>`; for example, `saltwatch-a1b2c3` |
 | Friendly name | `SaltWatch` |
 | ESPHome project | `saltwatch.salt-monitor` |
-| Release | 2.4.2 |
+| Release | 2.5.0 |
 | Board | `m5stack-atom` |
 | Framework | ESP-IDF |
 | I²C | SDA GPIO26, SCL GPIO32 |
@@ -200,7 +200,10 @@ higher-priority problem is active.
 | Forecast Confidence | Diagnostic text sensor | Low/Medium/High evidence quality; disabled by default. |
 | Firmware Version | Diagnostic text sensor | Installed project version, published at startup; visible in Device Maintenance and Home Assistant. |
 | SaltWatch Firmware Update | Update | Checks the official release manifest every six hours and installs only after explicit approval. Distinct from Home Assistant's disabled-by-default Device Builder **Firmware** entity. |
+| Local Web Address | Configuration text | Edits the mDNS hostname label beside a fixed `.local` suffix. Clearing the value restores the generated address. |
+| Web Address Status | Diagnostic text sensor | The web UI previews the draft while editing. The device reports its active address or validation feedback after submission. |
 | WiFi Signal | Diagnostic sensor | Standard ESPHome Wi-Fi RSSI. |
+| Device IP | Diagnostic text sensor | Standard ESPHome Wi-Fi IP address. |
 | Last Valid Measurement Age | Diagnostic sensor, s | Monotonic age of the most recent accepted raw reading; disabled by default to avoid unnecessary history. |
 
 ## Connectivity and resilience
@@ -224,8 +227,12 @@ higher-priority problem is active.
 - The managed updater checks the GitHub Pages manifest over verified HTTPS every
   six hours. It never installs a release automatically.
 - The canonical OTA image preserves provisioned Wi-Fi, API encryption,
-  calibration, and forecast preferences. Custom YAML builds should continue to
+  calibration, forecast preferences, and the saved web address. Custom YAML builds should continue to
   be installed through Device Builder.
+- The address control submits through ESPHome's native text entity. SaltWatch
+  checks the requested hostname for IPv4 and IPv6 mDNS conflicts, applies it on
+  the existing responder, and saves it after the responder probes for the name.
+  The ESPHome API and discovery service retain the device's original identity.
 - Browser log streaming is disabled.
 - Web UI, web OTA, native OTA, and managed HTTP OTA are intentionally
   passwordless.

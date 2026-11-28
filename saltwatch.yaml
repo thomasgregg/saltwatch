@@ -1,6 +1,9 @@
 packages:
   saltwatch: !include saltwatch-core.yaml
 
+substitutions:
+  saltwatch_component_source: components
+
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password

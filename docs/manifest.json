@@ -1,6 +1,6 @@
 {
   "name": "SaltWatch",
-  "version": "2.4.2",
+  "version": "2.5.0",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": true,
   "builds": [
@@ -8,15 +8,15 @@
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "saltwatch-2.4.2.factory.bin",
+          "path": "saltwatch-2.5.0.factory.bin",
           "offset": 0
         }
       ],
       "ota": {
-        "md5": "367719ea540124edb127625d7f59aa5d",
-        "path": "saltwatch-2.4.2.ota.bin",
-        "release_url": "https://github.com/thomasgregg/saltwatch/releases/tag/v2.4.2",
-        "summary": "Adds the blue SaltWatch header icon, GitHub project link, and matching offline browser favicon."
+        "md5": "71521a514385e09b293c46aead66da78",
+        "path": "saltwatch-2.5.0.ota.bin",
+        "release_url": "https://github.com/thomasgregg/saltwatch/releases/tag/v2.5.0",
+        "summary": "Adds an editable local web address with live preview and updates the firmware to ESPHome 2026.11.1."
       }
     }
   ]

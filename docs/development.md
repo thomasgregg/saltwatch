@@ -7,6 +7,7 @@
 | Path | Purpose |
 | --- | --- |
 | `saltwatch-core.yaml` | Shared, credential-free hardware and monitoring configuration. |
+| `components/saltwatch_hostname/` | Firmware component that validates, applies, and stores the local web address. |
 | `web/` | Bundled offline device interface with the slider unit-alignment fix and upstream license. |
 | `tools/build_web_ui.py` | Regenerates the bundled interface from the validated ESPHome version. |
 | `saltwatch.yaml` | Production entry point with Wi-Fi credentials and encrypted API key. |
@@ -52,10 +53,10 @@ web interface intentionally do not have credentials.
 
 ## ESPHome version
 
-SaltWatch 2.4.1 is validated with:
+The firmware build is pinned to:
 
-- ESPHome 2026.9.0
-- ESP-IDF 5.5.5
+- ESPHome 2026.11.1
+- ESP-IDF 5.5.6
 - `m5stack-atom` board definition
 
 Install the matching ESPHome CLI in an isolated environment if required:
@@ -63,7 +64,7 @@ Install the matching ESPHome CLI in an isolated environment if required:
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "esphome==2026.9.0"
+python -m pip install "esphome==2026.11.1"
 ```
 
 ## Validate and compile
@@ -81,6 +82,7 @@ esphome compile saltwatch-emulator.yaml
 python3 tests/test_logic.py
 python3 tests/test_led.py
 python3 tests/test_refill.py
+python3 tests/test_hostname.py
 python3 tests/validate_yaml.py
 ```
 
@@ -136,22 +138,22 @@ The published browser and OTA images are scanned for validation credentials,
 checked for the ESP32 image header, and hashed before and after GitHub Pages
 deployment. The manifest's OTA MD5 must match the published OTA image.
 
-## Current v2.4.1 build results
+## Current v2.5.0 build results
 
 | Build | RAM | Application flash | Result |
 | --- | ---: | ---: | --- |
-| Production | 29.8% | 57.4% | Passed |
-| Browser installer | 29.9% | 57.9% | Passed |
+| Production | 28.9% | 57.3% | Passed |
+| Browser installer | 29.0% | 57.9% | Passed |
 
-The v2.4.1 hosted images are generated and verified as part of the release
-process. Their final sizes and SHA-256 hashes are recorded below:
+The release process builds and verifies the v2.5.0 hosted images. These are
+the published image sizes and hashes.
 
 ```text
-Factory size: 1,128,016 bytes
-Factory SHA-256: 23b02d5df45a321d19f56693cc093c4a8467330c68cd17afe96a67b21505333b
-OTA size: 1,062,480 bytes
-OTA MD5: 1890fe6efe44e257a7eda00e8d334b2c
-OTA SHA-256: e0d5a49ef2286d14923455ac581c4ae74bd492dd6a78045d3cf1aa695953dfac
+Factory size: 1,127,232 bytes
+Factory SHA-256: 338c11adbf06e939025aa5c6bb4b321156085c5db103a758bfd1340dab906aff
+OTA size: 1,061,696 bytes
+OTA MD5: 71521a514385e09b293c46aead66da78
+OTA SHA-256: fac09fcf28ed6ac2df0ca7626ab61a47da503c10a1541900010cb14f37bf0e6a
 ```
 
 ## Configuration audit expectations

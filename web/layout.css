@@ -12,6 +12,43 @@
   white-space: nowrap;
 }
 
+.saltwatch-hostname-input {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #7f7f7f;
+  border-radius: 4px;
+  background: Canvas;
+}
+
+.saltwatch-hostname-input:focus-within {
+  outline: 2px solid var(--primary-color, #03a9f4);
+  outline-offset: -1px;
+}
+
+.saltwatch-hostname-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto !important;
+  padding: 2px 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.saltwatch-hostname-input span {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border-inline-start: 1px solid #7f7f7f55;
+  background: #7f7f7f14;
+  white-space: nowrap;
+}
+
+.saltwatch-hostname-status {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 600px) {
   .entity-row {
     display: grid;
@@ -42,12 +79,14 @@
 
   /* Give number controls a full row below their unabridged label. */
   .entity-row:has(.range),
-  .entity-row:has(esp-range-slider) {
+  .entity-row:has(esp-range-slider),
+  .entity-row:has(.saltwatch-hostname-input, .saltwatch-hostname-status) {
     grid-template-columns: 28px minmax(0, 1fr);
   }
 
   .entity-row:has(.range) > :nth-child(3),
-  .entity-row:has(esp-range-slider) > :nth-child(3) {
+  .entity-row:has(esp-range-slider) > :nth-child(3),
+  .entity-row:has(.saltwatch-hostname-input, .saltwatch-hostname-status) > :nth-child(3) {
     grid-column: 2;
     margin-top: 4px;
   }

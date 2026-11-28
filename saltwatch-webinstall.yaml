@@ -3,6 +3,9 @@
 packages:
   saltwatch: !include saltwatch-core.yaml
 
+substitutions:
+  saltwatch_component_source: components
+
 esphome:
   name_add_mac_suffix: true
 

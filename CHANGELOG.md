@@ -2,6 +2,16 @@
 
 All notable changes to SaltWatch are documented here.
 
+## 2.5.0 - 2026-11-28
+
+- Added **Local Web Address** under **Device Maintenance**, with a fixed
+  `.local` suffix, a live preview, and automatic save when editing ends.
+  The saved address survives firmware updates.
+- Added **Web Address Status** for the active address and validation feedback.
+  **Diagnostics** shows the device IP for direct access.
+- Updated the firmware build and bundled web interface to ESPHome 2026.11.1
+  and ESP-IDF 5.5.6.
+
 ## 2.4.2 - 2026-10-03
 
 - Added a blue SaltWatch header icon linking to GitHub in a new tab, with

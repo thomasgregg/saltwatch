@@ -10,7 +10,7 @@ permissions:
 jobs:
   validate-and-compile:
     runs-on: ubuntu-latest
-    container: ghcr.io/esphome/esphome:2026.9.0
+    container: ghcr.io/esphome/esphome:2026.11.1
     steps:
       - uses: actions/checkout@v7
 
@@ -22,6 +22,9 @@ jobs:
 
       - name: Check firmware refill and physical button behavior
         run: python3 tests/test_refill.py
+
+      - name: Check hostname validation and persistence
+        run: python3 tests/test_hostname.py
 
       - name: Validate Home Assistant YAML and release metadata
         run: python3 tests/validate_yaml.py

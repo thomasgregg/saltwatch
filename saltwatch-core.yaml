@@ -1,5 +1,6 @@
 substitutions:
-  project_version: "2.4.2"
+  project_version: "2.5.0"
+  saltwatch_component_source: github://thomasgregg/saltwatch@main
   sensor_min_cm: "5.0"
   sensor_max_cm: "120.0"
   minimum_calibration_span_cm: "10.0"
@@ -18,6 +19,7 @@ esphome:
   name: saltwatch
   friendly_name: SaltWatch
   name_add_mac_suffix: true
+  min_version: 2026.11.1
   project:
     name: saltwatch.salt-monitor
     version: "${project_version}"
@@ -68,6 +70,25 @@ logger:
 # The entry-point YAML supplies credentials and the API encryption key.
 wifi:
   reboot_timeout: 0s
+
+external_components:
+  - source: ${saltwatch_component_source}
+    components: [saltwatch_hostname]
+
+saltwatch_hostname:
+  id: local_hostname
+  address:
+    name: "Local Web Address"
+    icon: mdi:web
+    web_server:
+      sorting_group_id: sorting_group_maintenance
+      sorting_weight: 40
+  status:
+    name: "Web Address Status"
+    icon: mdi:information-outline
+    web_server:
+      sorting_group_id: sorting_group_maintenance
+      sorting_weight: 41
 
 api:
   id: saltwatch_api
@@ -1915,6 +1936,13 @@ binary_sensor:
       sorting_weight: 40
 
 text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "Device IP"
+      icon: mdi:ip-network
+      web_server:
+        sorting_group_id: sorting_group_diagnostics
+        sorting_weight: 20
   - platform: template
     name: "Firmware Version"
     id: firmware_version

@@ -408,12 +408,15 @@ def run() -> None:
         "sorting_group_diagnostics": {
             "Last Valid Measurement Age",
             "WiFi Signal",
+            "Device IP",
         },
         "sorting_group_maintenance": {
             "Firmware Version",
             "SaltWatch Firmware Update",
             "Check for Updates",
             "Restart Device",
+            "Local Web Address",
+            "Web Address Status",
         },
     }
     actual_web_groups = {group_id: set() for group_id in expected_web_groups}
@@ -431,10 +434,23 @@ def run() -> None:
             if entity.get("name") and not entity.get("internal"):
                 group_id = entity["web_server"]["sorting_group_id"]
                 actual_web_groups[group_id].add(entity["name"])
+    hostname = core["saltwatch_hostname"]
+    ip_address = next(
+        item["ip_address"] for item in core["text_sensor"] if item["platform"] == "wifi_info"
+    )
+    address_entities = (hostname["address"], hostname["status"], ip_address)
+    for entity in address_entities:
+        group_id = entity["web_server"]["sorting_group_id"]
+        actual_web_groups[group_id].add(entity["name"])
+    assert hostname["address"]["web_server"]["sorting_weight"] == 40
+    assert hostname["status"]["web_server"]["sorting_weight"] == 41
     assert actual_web_groups == expected_web_groups
     expected_icons = {
         "Check for Updates": "mdi:update",
         "Restart Device": "mdi:restart",
+        "Local Web Address": "mdi:web",
+        "Web Address Status": "mdi:information-outline",
+        "Device IP": "mdi:ip-network",
         "Firmware Version": "mdi:chip",
         "SaltWatch Firmware Update": "mdi:update",
         "Full Distance": "mdi:arrow-up",
@@ -461,7 +477,7 @@ def run() -> None:
         "Forecast Confidence": "mdi:chart-bell-curve-cumulative",
         "Refill Status": "mdi:progress-check",
     }
-    actual_icons = {}
+    actual_icons = {entity["name"]: entity.get("icon") for entity in address_entities}
     for domain in (
         "number",
         "button",

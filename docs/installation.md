@@ -69,9 +69,24 @@ its saved settings are retained.
 The web UI and all OTA components are part of the shared SaltWatch package, so
 adoption does not require extra OTA/web secrets or copied YAML blocks.
 
-SaltWatch always uses a MAC-suffixed hostname such as
-`saltwatch-a1b2c3.local`. Use the hostname shown by ESPHome when opening the
-local interface.
+## Change the local web address
+
+SaltWatch starts with a MAC-suffixed address such as
+`saltwatch-a1b2c3.local`. To change it, open **Device Maintenance**, edit
+**Local Web Address**, and click or tab out of the field. The field shows
+the editable name, such as `saltwatch-utility`, next to the fixed `.local`
+suffix. Pasting a name ending in `.local` fills in just the editable part.
+Use up to 31 letters, digits, or hyphens, with a letter or digit at each end.
+
+**Web Address Status** previews the full address while you type. It shows the
+active address or explains a rejected change when you finish editing.
+Open the new address once it takes effect. If the old tab loses its
+connection, use the device IP shown under **Diagnostics** or look it up in
+your router. To restore the generated address, clear the field and leave it.
+
+The web address is saved on the device and survives official updates. If an
+adopted ESPHome Device Builder configuration still targets the old address,
+set its `wifi.use_address` to the new hostname or IP for wireless uploads.
 
 ## Managed firmware updates
 
@@ -130,8 +145,7 @@ API is separate and remains protected after adoption.
    [SaltWatch releases](https://github.com/thomasgregg/saltwatch/releases/latest).
    For a custom build, use **Install → Manual download** in Device Builder and
    select the OTA image, normally `firmware.bin` or `firmware.ota.bin`.
-2. Open the MAC-suffixed address shown by ESPHome, such as
-   `http://saltwatch-a1b2c3.local/`, or use the device IP.
+2. Open the active local address, or use the device IP.
 3. Use the file picker in **Firmware Upload**, directly below **Device Maintenance**.
 4. Select the OTA image and choose **Update**.
 5. Keep power connected until SaltWatch reboots.
@@ -170,7 +184,7 @@ Do not commit `secrets.yaml`.
 
 ## Command-line installation
 
-With ESPHome 2026.9.0 installed and `secrets.yaml` present:
+With ESPHome 2026.11.1 installed and `secrets.yaml` present:
 
 ```sh
 esphome config saltwatch.yaml
@@ -178,8 +192,7 @@ esphome run saltwatch.yaml --device /dev/ttyUSB0
 ```
 
 On macOS, the serial port commonly resembles `/dev/cu.usbserial-*`. After the
-first flash, use the MAC-suffixed hostname shown by ESPHome for a wireless
-update:
+first flash, use the active hostname or the device IP for a wireless update:
 
 ```sh
 esphome run saltwatch.yaml --device saltwatch-a1b2c3.local

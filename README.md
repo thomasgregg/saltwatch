@@ -176,7 +176,10 @@ rules, manual calibration, and low-salt behavior.
 | **SaltWatch Firmware Update** | Checks for official releases every six hours; installs only when requested. |
 | **Check for Updates** | Checks for an official release immediately, without installing it or restarting. |
 | **Restart Device** | Restarts SaltWatch while keeping saved settings; cancels an unfinished refill request. |
+| **Local Web Address** | Editable hostname. SaltWatch adds `.local` and saves valid changes on the device. |
+| **Web Address Status** | Shows the active web address or explains why a change failed. |
 | **WiFi Signal** | Standard ESPHome diagnostic signal strength. |
+| **Device IP** | Current Wi-Fi address for opening the local interface directly. |
 | **Last Valid Measurement Age** | Diagnostic age of the most recent accepted sensor reading; disabled by default. |
 | **Forecast Confidence** | Optional evidence-quality diagnostic; disabled by default. |
 
@@ -184,11 +187,10 @@ Entity identifiers are kept stable so firmware updates do not create duplicates
 in Home Assistant. Default display names may be clarified between releases;
 Home Assistant preserves any names you customize yourself.
 
-Every SaltWatch node automatically appends the final three bytes of its MAC
-address to its technical ESPHome name, for example `saltwatch-a1b2c3`. This
-keeps discovery, hostnames, and Home Assistant device relationships unique when
-more than one SaltWatch is installed. The Home Assistant device can still be
-renamed to a friendly location such as **SaltWatch Utility Room**.
+Each SaltWatch starts with a unique ESPHome node name and web address using the
+final three bytes of its MAC address, for example `saltwatch-a1b2c3.local`.
+You can change the web address under **Device Maintenance** and give the
+Home Assistant device a friendly location such as **SaltWatch Utility Room**.
 
 ## Testing without hardware
 
@@ -312,6 +314,14 @@ and adjust the low-salt threshold and LED alert brightness.
 SaltWatch checks for new releases every six hours. You choose when to install;
 updates never install automatically.
 
+To change the local address, edit **Local Web Address** under **Device
+Maintenance**. Enter the name before the fixed `.local` suffix or paste a
+full `.local` hostname. **Web Address Status** previews the full address
+as you type. Click or tab out of the field to save, then open the new
+address once it is active. If the change fails, the status explains why.
+Clear the field and leave it to restore the generated address.
+**Diagnostics → Device IP** gives you another way to connect.
+
 To install a downloaded firmware file, use **Firmware Upload**, directly below
 **Device Maintenance**. Select the OTA `.bin` file and click **Update**.
 
@@ -322,7 +332,7 @@ customized firmware or recovery.
 
 <p align="center">
   <a href="docs/images/saltwatch-web-interface.png">
-    <img src="docs/images/saltwatch-web-interface.png" alt="SaltWatch 2.4.2 web interface showing Status, Calibration, Low Salt Alert, Forecast and Refill, Device Maintenance, Firmware Upload, and Diagnostics" width="380">
+    <img src="docs/images/saltwatch-web-interface.png" alt="SaltWatch 2.5.0 web interface showing Status, Calibration, Low Salt Alert, Forecast and Refill, Device Maintenance with Local Web Address, Firmware Upload, and Diagnostics" width="380">
   </a>
 </p>
 
@@ -354,8 +364,7 @@ API communication is encrypted after Device Builder adoption.
 
 SaltWatch is built for the M5Stack ATOM Lite C008 using the `m5stack-atom`
 board definition, ESP-IDF, GPIO26/GPIO32 I²C, and the VL53L0X at address `0x29`
-in long-range mode. Release builds are validated with ESPHome 2026.9.0 and
-ESP-IDF 5.5.5.
+in long-range mode. The firmware build uses ESPHome 2026.11.1 and ESP-IDF 5.5.6.
 
 ## License
 

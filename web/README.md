@@ -1,7 +1,7 @@
 # Offline device web interface
 
 `saltwatch-web.js` is the offline ESPHome v3 frontend bundled with ESPHome
-2026.9.0, with the CSS corrections in `layout.css`: centered unit labels,
+2026.11.1, with the CSS corrections in `layout.css`: centered unit labels,
 unbroken number inputs, and a narrow-screen layout that puts number controls
 below their full labels.
 
@@ -12,6 +12,10 @@ browser favicon; neither icon needs internet access.
 The **Forecast and Refill** group includes **Refill Status** below the
 manual control. Its short messages use the existing entity layout. Manual recording waits for fresh readings;
 the status lets someone who walked away check its result later.
+
+The **Local Web Address** row uses ESPHome's native text field and save
+behavior. `hostname.js` keeps `.local` outside the editable value and previews
+the draft in the **Web Address Status** row until editing ends.
 
 The native OTA upload form has its own **Firmware Upload** section immediately
 below **Device Maintenance**, using the original file picker and **Update**
