@@ -2,9 +2,9 @@
 
 [← Back to SaltWatch](../README.md)
 
-This document describes the firmware behavior behind the public SaltWatch
-entities. The implementation uses standard ESPHome components plus small YAML
-lambdas and watchdog scripts; it does not use a custom C++ component.
+This document describes the firmware behind the public SaltWatch entities.
+SaltWatch uses ESPHome components, YAML lambdas and watchdog scripts, and a
+local component for mDNS hostname changes.
 
 ## Project identity
 
@@ -227,8 +227,8 @@ higher-priority problem is active.
 - The managed updater checks the GitHub Pages manifest over verified HTTPS every
   six hours. It never installs a release automatically.
 - The canonical OTA image preserves provisioned Wi-Fi, API encryption,
-  calibration, forecast preferences, and the saved web address. Custom YAML builds should continue to
-  be installed through Device Builder.
+  calibration, forecast preferences, and the saved web address. Use Device
+  Builder to install custom YAML builds.
 - The address control submits through ESPHome's native text entity. SaltWatch
   checks the requested hostname for IPv4 and IPv6 mDNS conflicts, applies it on
   the existing responder, and saves it after the responder probes for the name.
